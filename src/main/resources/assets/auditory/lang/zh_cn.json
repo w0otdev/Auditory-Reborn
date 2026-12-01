@@ -2,6 +2,7 @@
   "auditory.sound_reload_key": "重载音频系统",
   "auditory.sound_reload_message": "Auditory: 重载音频系统",
   "auditory.category": "Auditory",
+  "key.category.auditory.category": "Auditory",
 
   "subtitles.item.bow.pulling": "拉弓",
   "subtitles.item.trident.swing": "投掷三叉戟",
@@ -55,6 +56,10 @@
   "text.autoconfig.auditory.option.weapon_sounds.hoe_swinging_sounds.@Tooltip": "当玩家挥舞锄头时，会有声音响起",
   "text.autoconfig.auditory.option.weapon_sounds.trident_swinging_sounds": "三叉戟挥舞音效",
   "text.autoconfig.auditory.option.weapon_sounds.trident_swinging_sounds.@Tooltip": "当玩家挥舞三叉戟时，会有声音响起",
+  "text.autoconfig.auditory.option.weapon_sounds.mace_swinging_sounds": "重锤挥舞音效",
+  "text.autoconfig.auditory.option.weapon_sounds.mace_swinging_sounds.@Tooltip": "当玩家挥舞重锤时，会有声音响起",
+  "text.autoconfig.auditory.option.weapon_sounds.spear_swinging_sounds": "长矛挥舞音效",
+  "text.autoconfig.auditory.option.weapon_sounds.spear_swinging_sounds.@Tooltip": "当玩家挥舞长矛时，会有声音响起",
   "text.autoconfig.auditory.option.weapon_sounds.shear_swinging_sounds": "剪刀挥舞音效",
   "text.autoconfig.auditory.option.weapon_sounds.shear_swinging_sounds.@Tooltip": "当玩家挥舞剪刀时，会有声音响起",
   "text.autoconfig.auditory.option.weapon_sounds.bow_pullback_sounds": "拉弓音效",

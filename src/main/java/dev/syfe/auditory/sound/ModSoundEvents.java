@@ -2,7 +2,7 @@ package dev.syfe.auditory.sound;
 
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.level.block.SoundType;
@@ -156,12 +156,12 @@ public class ModSoundEvents {
         SoundEvents.DECORATED_POT_FALL);
 
     private static SoundEvent registerSoundEvent(String name) {
-        ResourceLocation id = ResourceLocation.fromNamespaceAndPath(Auditory.MOD_ID, name);
+        Identifier id = Identifier.fromNamespaceAndPath(Auditory.MOD_ID, name);
         SoundEvent se = SoundEvent.createVariableRangeEvent(id);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, se);
     }
 
     public static void registerSounds() {
-        System.out.println("Registering Sounds for " + Auditory.MOD_ID);
+        Auditory.LOGGER.debug("Registering Sounds for {}", Auditory.MOD_ID);
     }
 }

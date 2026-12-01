@@ -2,7 +2,7 @@ package dev.syfe.auditory.mixin.entities;
 
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.world.entity.vehicle.AbstractMinecart;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.minecraft.world.item.MinecartItem;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
@@ -27,7 +27,7 @@ public class MinecartPlaceSoundMixin {
     private AbstractMinecart auditory_placeSound(AbstractMinecart abstractMinecart, UseOnContext useOnContext) {
         Level level = useOnContext.getLevel();
         if (Auditory.getConfig().item_sounds.minecart_sounds) {
-            level.playSound(null, abstractMinecart, SoundEvents.NETHERITE_BLOCK_PLACE, SoundSource.BLOCKS, 1.0f, 1.2f + level.random.nextFloat() * 0.4F);
+            level.playSound(null, abstractMinecart, SoundEvents.NETHERITE_BLOCK_PLACE, SoundSource.BLOCKS, 1.0f, 1.2f + level.getRandom().nextFloat() * 0.4F);
         }
         return abstractMinecart;
     }

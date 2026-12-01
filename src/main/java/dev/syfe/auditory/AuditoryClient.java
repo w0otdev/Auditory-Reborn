@@ -1,35 +1,34 @@
 package dev.syfe.auditory;
 
+import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
-import org.lwjgl.glfw.GLFW;
+import net.minecraft.resources.Identifier;
 
 public class AuditoryClient implements ClientModInitializer {
 
-    // Keybindings:
+    private static final KeyMapping.Category CATEGORY = KeyMapping.Category.register(
+        Identifier.fromNamespaceAndPath(Auditory.MOD_ID, "category")
+    );
 
-    private static final KeyMapping reloadKey;
-
-    static {
-        reloadKey = new KeyMapping("auditory.sound_reload_key", GLFW.GLFW_KEY_UNKNOWN, "auditory.category");
-    }
+    private static final KeyMapping reloadKey = new KeyMapping(
+        "auditory.sound_reload_key", InputConstants.UNKNOWN.getValue(), CATEGORY
+    );
 
     // Reloads the sound engine when the registered keybinding is pressed
 
     @Override
     public void onInitializeClient() {
-
-        KeyBindingHelper.registerKeyBinding(reloadKey);
+        KeyMappingHelper.registerKeyMapping(reloadKey);
         ClientTickEvents.END_CLIENT_TICK.register(client -> {
-            if (reloadKey.isDown()) {
-                assert client.player != null;
-                Minecraft.getInstance().getSoundManager().reload();
-                Minecraft mc = Minecraft.getInstance();
-                mc.gui.getChat().addMessage(Component.translatable("auditory.sound_reload_message"));
+            while (reloadKey.consumeClick()) {
+                if (client.player != null) {
+                    client.getSoundManager().reload();
+                    client.gui.hud.getChat().addClientSystemMessage(Component.translatable("auditory.sound_reload_message"));
+                }
             }
         });
     }

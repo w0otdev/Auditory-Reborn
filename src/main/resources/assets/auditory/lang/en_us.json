@@ -2,6 +2,7 @@
   "auditory.sound_reload_key": "Reload sound system",
   "auditory.sound_reload_message": "Auditory: Reloaded sound system",
   "auditory.category": "Auditory",
+  "key.category.auditory.category": "Auditory",
 
   "subtitles.item.bow.pulling": "Bow draws back",
   "subtitles.item.trident.pulling": "Trident draws back",
@@ -117,6 +118,10 @@
   "text.autoconfig.auditory.option.weapon_sounds.hoe_swinging_sounds.@Tooltip": "A sound will play when the player swings with a Hoe",
   "text.autoconfig.auditory.option.weapon_sounds.trident_swinging_sounds": "Trident Swinging Sounds",
   "text.autoconfig.auditory.option.weapon_sounds.trident_swinging_sounds.@Tooltip": "A sound will play when the player swings with a Trident",
+  "text.autoconfig.auditory.option.weapon_sounds.mace_swinging_sounds": "Mace Swinging Sounds",
+  "text.autoconfig.auditory.option.weapon_sounds.mace_swinging_sounds.@Tooltip": "A sound will play when the player swings with a Mace",
+  "text.autoconfig.auditory.option.weapon_sounds.spear_swinging_sounds": "Spear Swinging Sounds",
+  "text.autoconfig.auditory.option.weapon_sounds.spear_swinging_sounds.@Tooltip": "A sound will play when the player swings with a Spear",
   "text.autoconfig.auditory.option.weapon_sounds.shear_swinging_sounds": "Shear Swinging Sounds",
   "text.autoconfig.auditory.option.weapon_sounds.shear_swinging_sounds.@Tooltip": "A sound will play when the player swings with Shears",
   "text.autoconfig.auditory.option.weapon_sounds.bow_pullback_sounds": "Bow Pullback Sounds",

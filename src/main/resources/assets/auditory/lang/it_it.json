@@ -2,6 +2,7 @@
   "auditory.sound_reload_key": "Ricarica il sistema audio",
   "auditory.sound_reload_message": "Auditory: Sistema audio ricaricato",
   "auditory.category": "Auditory",
+  "key.category.auditory.category": "Auditory",
 
   "subtitles.item.bow.pulling": "Arco si ritira",
   "subtitles.item.trident.swing": "Tridente si ritira",
@@ -107,6 +108,10 @@
   "text.autoconfig.auditory.option.weapon_sounds.hoe_swinging_sounds.@Tooltip": "Un suono verrà riprodotto quando il giocatore oscilla con una zappa",
   "text.autoconfig.auditory.option.weapon_sounds.trident_swinging_sounds": "Suoni di oscillazione dei tridenti",
   "text.autoconfig.auditory.option.weapon_sounds.trident_swinging_sounds.@Tooltip": "Un suono verrà riprodotto quando il giocatore oscilla con un tridente",
+  "text.autoconfig.auditory.option.weapon_sounds.mace_swinging_sounds": "Suoni di oscillazione della mazza",
+  "text.autoconfig.auditory.option.weapon_sounds.mace_swinging_sounds.@Tooltip": "Un suono verrà riprodotto quando il giocatore oscilla con una mazza",
+  "text.autoconfig.auditory.option.weapon_sounds.spear_swinging_sounds": "Suoni di oscillazione della lancia",
+  "text.autoconfig.auditory.option.weapon_sounds.spear_swinging_sounds.@Tooltip": "Un suono verrà riprodotto quando il giocatore oscilla con una lancia",
   "text.autoconfig.auditory.option.weapon_sounds.shear_swinging_sounds": "Suoni di oscillazione delle cesoie",
   "text.autoconfig.auditory.option.weapon_sounds.shear_swinging_sounds.@Tooltip": "Un suono verrà riprodotto quando il giocatore oscilla con le cesoie",
   "text.autoconfig.auditory.option.weapon_sounds.bow_pullback_sounds": "Suoni di ritiro dell'arco",

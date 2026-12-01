@@ -42,11 +42,13 @@
   ],
 
   "depends": {
-    "fabricloader": ">=0.17",
-    "minecraft": "${minecraft}"
+    "fabricloader": ">=0.20.1",
+    "minecraft": "${minecraft}",
+    "java": ">=25",
+    "fabric-api": "*",
+    "cloth-config": "*"
   },
   "suggests": {
-    "modmenu" : "*",
-    "cloth_config" : "*"
+    "modmenu": "*"
   }
 }

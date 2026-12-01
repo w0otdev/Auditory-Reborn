@@ -2,6 +2,7 @@
   "auditory.sound_reload_key": "Neuladen des Soundsystems",
   "auditory.sound_reload_message": "Auditory: lädt das Soundsystems neu",
   "auditory.category": "Auditory",
+  "key.category.auditory.category": "Auditory",
 
   "subtitles.item.bow.pulling": "Bogen wird gespannt",
   "subtitles.item.trident.swing": "Dreizack wird gespannt",
@@ -107,6 +108,10 @@
   "text.autoconfig.auditory.option.weapon_sounds.hoe_swinging_sounds.@Tooltip": "Ein Ton wird abgespielt, wenn der Spieler mit einer Hacke schwingt",
   "text.autoconfig.auditory.option.weapon_sounds.trident_swinging_sounds": "Dreizackschwinggeräusche",
   "text.autoconfig.auditory.option.weapon_sounds.trident_swinging_sounds.@Tooltip": "Ein Ton wird abgespielt, wenn der Spieler mit einem Dreizack schwingt",
+  "text.autoconfig.auditory.option.weapon_sounds.mace_swinging_sounds": "Streitkolbenschwinggeräusche",
+  "text.autoconfig.auditory.option.weapon_sounds.mace_swinging_sounds.@Tooltip": "Ein Ton wird abgespielt, wenn der Spieler mit einem Streitkolben schwingt",
+  "text.autoconfig.auditory.option.weapon_sounds.spear_swinging_sounds": "Speerschwinggeräusche",
+  "text.autoconfig.auditory.option.weapon_sounds.spear_swinging_sounds.@Tooltip": "Ein Ton wird abgespielt, wenn der Spieler mit einem Speer schwingt",
   "text.autoconfig.auditory.option.weapon_sounds.shear_swinging_sounds": "Scherenschwinggeräusche",
   "text.autoconfig.auditory.option.weapon_sounds.shear_swinging_sounds.@Tooltip": "Ein Ton wird abgespielt, wenn der Spieler mit einer Schere schwingt",
   "text.autoconfig.auditory.option.weapon_sounds.bow_pullback_sounds": "Bogen spann Geräusche",

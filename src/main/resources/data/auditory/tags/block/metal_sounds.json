@@ -10,6 +10,7 @@
     "minecraft:hopper",
     "minecraft:piston",
     "minecraft:sticky_piston",
+    "minecraft:crafter",
     "minecraft:heavy_weighted_pressure_plate",
     "#minecraft:cauldrons"
   ]

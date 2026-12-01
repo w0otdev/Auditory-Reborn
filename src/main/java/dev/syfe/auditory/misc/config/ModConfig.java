@@ -89,6 +89,12 @@ public class ModConfig implements ConfigData {
         public boolean trident_swinging_sounds = true;
 
         @ConfigEntry.Gui.Tooltip
+        public boolean mace_swinging_sounds = true;
+
+        @ConfigEntry.Gui.Tooltip
+        public boolean spear_swinging_sounds = false;
+
+        @ConfigEntry.Gui.Tooltip
         public boolean shear_swinging_sounds = false;
 
         @ConfigEntry.Gui.Tooltip

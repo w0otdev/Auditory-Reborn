@@ -1,118 +1,70 @@
 plugins {
-	id("dev.kikugie.loom-back-compat")
-//	id("me.modmuss50.mod-publish-plugin")
+    id("net.fabricmc.fabric-loom")
 }
 
-version = "${property("mod.version")}+${sc.current.version}"
-base.archivesName = property("mod.id") as String
+version = "${project.property("mod_version")}+${project.property("minecraft_version")}"
+group = project.property("mod_group").toString()
 
-val requiredJava: JavaVersion = when {
-	sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
-	sc.current.parsed >= "1.20.5" -> JavaVersion.VERSION_21
-	sc.current.parsed >= "1.18" -> JavaVersion.VERSION_17
-	sc.current.parsed >= "1.17" -> JavaVersion.VERSION_16
-	else -> JavaVersion.VERSION_1_8
+base {
+    archivesName.set(project.property("mod_id").toString())
 }
-
-val compatibleVersions: List<String> = sc.properties.rawOrNull("mod", "mc_releases")
-	?.asList().orEmpty().map { it.toString() }
 
 repositories {
-	/**
-	 * Restricts dependency search of the given [groups] to the [maven URL][url],
-	 * improving the setup speed.
-	 */
-	fun strictMaven(url: String, alias: String, vararg groups: String) = exclusiveContent {
-		forRepository { maven(url) { name = alias } }
-		filter { groups.forEach(::includeGroup) }
-	}
-	strictMaven("https://www.cursemaven.com", "CurseForge", "curse.maven")
-	strictMaven("https://api.modrinth.com/maven", "Modrinth", "maven.modrinth")
-	strictMaven("https://maven.shedaniel.me/", "Shedaniel", "me.shedaniel.cloth")
-	strictMaven("https://maven.terraformersmc.com/releases/", "Terraformers", "com.terraformersmc")
+    fun strictMaven(url: String, alias: String, vararg groups: String) = exclusiveContent {
+        forRepository { maven(url) { name = alias } }
+        filter { groups.forEach(::includeGroup) }
+    }
+    strictMaven("https://maven.shedaniel.me/", "Shedaniel", "me.shedaniel.cloth")
+    strictMaven("https://maven.terraformersmc.com/releases/", "Terraformers", "com.terraformersmc")
 }
 
 dependencies {
-	/**
-	 * Fetches only the required Fabric API modules to not waste time downloading all of them for each version.
-	 * @see <a href="https://github.com/FabricMC/fabric">List of Fabric API modules</a>
-	 */
-	fun fapi(vararg modules: String) {
-		for (it in modules) modImplementation(fabricApi.module(it, sc.properties["deps.fabric_api"]))
-	}
-
-	minecraft("com.mojang:minecraft:${sc.current.version}")
-	// Applies Mojang Mappings on obfuscated versions
-	loomx.applyMojangMappings()
-
-	// Use `mod{dependency type}` even on 26.1+ - loom-back-compat converts them
-	modImplementation("net.fabricmc:fabric-loader:${property("deps.fabric_loader")}")
-	modImplementation("com.terraformersmc:modmenu:${property("deps.modmenu")}")
-	modApi("me.shedaniel.cloth:cloth-config-fabric:${property("deps.cloth")}") {
-		exclude(group = "net.fabricmc.fabric-api")
-	}
-
-	fapi("fabric-lifecycle-events-v1", "fabric-resource-loader-v0", "fabric-content-registries-v0", "fabric-registry-sync-v0", "fabric-key-binding-api-v1", "fabric-screen-api-v1")
+    minecraft("com.mojang:minecraft:${project.property("minecraft_version")}")
+    implementation("net.fabricmc:fabric-loader:${project.property("loader_version")}")
+    implementation("net.fabricmc.fabric-api:fabric-api:${project.property("fabric_api_version")}")
+    implementation("com.terraformersmc:modmenu:${project.property("modmenu_version")}")
+    implementation("me.shedaniel.cloth:cloth-config-fabric:${project.property("cloth_config_version")}") {
+        exclude(group = "net.fabricmc.fabric-api")
+    }
 }
 
 loom {
-	fabricModJsonPath = rootProject.file("src/main/resources/fabric.mod.json") // Useful for interface injection
-//	accessWidenerPath = sc.process(
-//		rootProject.file("src/main/resources/template.ct"),
-//		"build/processed.ct"
-//	)
+    decompilerOptions.named("vineflower") {
+        options.put("mark-corresponding-synthetics", "1")
+    }
 
-	decompilerOptions.named("vineflower") {
-		options.put("mark-corresponding-synthetics", "1") // Adds names to lambdas - useful for mixins
-	}
+    runConfigs.all {
+        generateRunConfig = true
+        runDirectory = project.file("run")
+        jvmArguments.add("-Dmixin.debug.export=true")
+    }
+}
 
-	runConfigs.all {
-		preferGradleTask = true
-		generateRunConfig = true
-		runDirectory = rootProject.file("run") // Shares the run directory between versions
-		jvmArguments.add("-Dmixin.debug.export=true") // Exports transformed classes for debugging
-	}
+tasks.withType<JavaCompile>().configureEach {
+    options.release.set(25)
 }
 
 java {
-	withSourcesJar()
-	targetCompatibility = requiredJava
-	sourceCompatibility = requiredJava
-
-	toolchain {
-		vendor = JvmVendorSpec.ADOPTIUM
-		languageVersion = JavaLanguageVersion.of(requiredJava.majorVersion)
-	}
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
-tasks {
-	processResources {
-		fun MutableMap<String, String>.register(key: String, property: String) {
-			val value: String = sc.properties[property]
-			inputs.property(key, value)
-			set(key, value)
-		}
+tasks.processResources {
+    val props = mapOf(
+        "id" to project.property("mod_id").toString(),
+        "name" to project.property("mod_name").toString(),
+        "version" to project.version.toString(),
+        "minecraft" to "~${project.property("minecraft_version")}",
+        "java" to "JAVA_25"
+    )
+    inputs.properties(props)
 
-		val props = buildMap {
-			register("id", "mod.id")
-			register("name", "mod.name")
-			register("version", "mod.version")
-			register("minecraft", "mod.mc_compat")
-		}
+    filesMatching("fabric.mod.json") {
+        expand(props)
+    }
 
-		filesMatching("fabric.mod.json") { expand(props) }
-
-		val mixinJava = "JAVA_${requiredJava.majorVersion}"
-		filesMatching("*.mixins.json") { expand("java" to mixinJava) }
-	}
-
-	register<Copy>("buildAndCollect") {
-		group = "build"
-		description = "Builds mod jars and copies results to `build/libs/{mod version}/`"
-
-		inputs.property("version", project.property("mod.version"))
-		// loomx.mod(Sources)Jar returns the jar task for the applied loom variant
-		from(loomx.modJar.flatMap { it.archiveFile }, loomx.modSourcesJar.flatMap { it.archiveFile })
-		into(rootProject.layout.buildDirectory.file("libs/${project.property("mod.version")}"))
-	}
+    filesMatching("*.mixins.json") {
+        expand("java" to "JAVA_25")
+    }
 }
