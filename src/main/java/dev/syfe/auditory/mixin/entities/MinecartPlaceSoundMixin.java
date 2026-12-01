@@ -25,8 +25,8 @@ public class MinecartPlaceSoundMixin {
         )
     )
     private AbstractMinecart auditory_placeSound(AbstractMinecart abstractMinecart, UseOnContext useOnContext) {
-        Level level = useOnContext.getLevel();
         if (Auditory.getConfig().item_sounds.minecart_sounds) {
+            Level level = useOnContext.getLevel();
             level.playSound(null, abstractMinecart, SoundEvents.NETHERITE_BLOCK_PLACE, SoundSource.BLOCKS, 1.0f, 1.2f + level.getRandom().nextFloat() * 0.4F);
         }
         return abstractMinecart;

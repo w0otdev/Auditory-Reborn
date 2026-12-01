@@ -1,5 +1,6 @@
 package dev.syfe.auditory.sound;
 
+import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.Identifier;
@@ -12,18 +13,42 @@ public class ModSoundEvents {
 
     // - Item Sounds:
 
-    public static final SoundEvent ITEM_BOW_PULLING = registerSoundEvent("item.bow.pulling");
-    public static final SoundEvent ITEM_TRIDENT_PULLING = registerSoundEvent("item.trident.pulling");
-    public static final SoundEvent ITEM_TRIDENT_SWING = registerSoundEvent("item.trident.swing");
-    public static final SoundEvent ITEM_SWORD_SWING = registerSoundEvent("item.sword.swing");
-    public static final SoundEvent ITEM_AXE_SWING = registerSoundEvent("item.axe.swing");
-    public static final SoundEvent ITEM_PICKAXE_SWING = registerSoundEvent("item.pickaxe.swing");
-    public static final SoundEvent ITEM_SHOVEL_SWING = registerSoundEvent("item.shovel.swing");
-    public static final SoundEvent ITEM_HOE_SWING = registerSoundEvent("item.hoe.swing");
-    public static final SoundEvent ITEM_SHEARS_SWING = registerSoundEvent("item.shears.swing");
-    public static final SoundEvent ITEM_SPAWN_EGG_USE = registerSoundEvent("item.spawn_egg.use");
-    public static final SoundEvent ITEM_SHIELD_RAISE = registerSoundEvent("item.shield.raise");
-    public static final SoundEvent ITEM_SHIELD_EQUIP = registerSoundEvent("item.shield.equip");
+    public static final Holder.Reference<SoundEvent> ITEM_BOW_PULLING_HOLDER = registerSoundEventHolder("item.bow.pulling");
+    public static final SoundEvent ITEM_BOW_PULLING = ITEM_BOW_PULLING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_TRIDENT_PULLING_HOLDER = registerSoundEventHolder("item.trident.pulling");
+    public static final SoundEvent ITEM_TRIDENT_PULLING = ITEM_TRIDENT_PULLING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_TRIDENT_SWING_HOLDER = registerSoundEventHolder("item.trident.swing");
+    public static final SoundEvent ITEM_TRIDENT_SWING = ITEM_TRIDENT_SWING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_SWORD_SWING_HOLDER = registerSoundEventHolder("item.sword.swing");
+    public static final SoundEvent ITEM_SWORD_SWING = ITEM_SWORD_SWING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_AXE_SWING_HOLDER = registerSoundEventHolder("item.axe.swing");
+    public static final SoundEvent ITEM_AXE_SWING = ITEM_AXE_SWING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_PICKAXE_SWING_HOLDER = registerSoundEventHolder("item.pickaxe.swing");
+    public static final SoundEvent ITEM_PICKAXE_SWING = ITEM_PICKAXE_SWING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_SHOVEL_SWING_HOLDER = registerSoundEventHolder("item.shovel.swing");
+    public static final SoundEvent ITEM_SHOVEL_SWING = ITEM_SHOVEL_SWING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_HOE_SWING_HOLDER = registerSoundEventHolder("item.hoe.swing");
+    public static final SoundEvent ITEM_HOE_SWING = ITEM_HOE_SWING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_SHEARS_SWING_HOLDER = registerSoundEventHolder("item.shears.swing");
+    public static final SoundEvent ITEM_SHEARS_SWING = ITEM_SHEARS_SWING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_SPAWN_EGG_USE_HOLDER = registerSoundEventHolder("item.spawn_egg.use");
+    public static final SoundEvent ITEM_SPAWN_EGG_USE = ITEM_SPAWN_EGG_USE_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_SHIELD_RAISE_HOLDER = registerSoundEventHolder("item.shield.raise");
+    public static final SoundEvent ITEM_SHIELD_RAISE = ITEM_SHIELD_RAISE_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ITEM_SHIELD_EQUIP_HOLDER = registerSoundEventHolder("item.shield.equip");
+    public static final SoundEvent ITEM_SHIELD_EQUIP = ITEM_SHIELD_EQUIP_HOLDER.value();
+
     public static final SoundEvent DRIED_KELP_EAT = registerSoundEvent("item.dried_kelp.eat");
     public static final SoundEvent SOFT_FRUIT_EAT = registerSoundEvent("item.soft_fruit.eat");
     public static final SoundEvent CRUNCHY_FRUIT_EAT = registerSoundEvent("item.crunchy_fruit.eat");
@@ -68,10 +93,17 @@ public class ModSoundEvents {
 
     // - Other Sounds:
 
-    public static final SoundEvent ENTITY_PLAYER_EMPTY_HAND_SWING = registerSoundEvent("entity.player.empty_hand_swing");
-    public static final SoundEvent ENTITY_PLAYER_DROP_ITEM = registerSoundEvent("entity.player.drop_item");
-    public static final SoundEvent BLOCK_JUKEBOX_USE = registerSoundEvent("block.jukebox.use");
-    public static final SoundEvent BLOCK_JUKEBOX_EJECT = registerSoundEvent("block.jukebox.eject");
+    public static final Holder.Reference<SoundEvent> ENTITY_PLAYER_EMPTY_HAND_SWING_HOLDER = registerSoundEventHolder("entity.player.empty_hand_swing");
+    public static final SoundEvent ENTITY_PLAYER_EMPTY_HAND_SWING = ENTITY_PLAYER_EMPTY_HAND_SWING_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> ENTITY_PLAYER_DROP_ITEM_HOLDER = registerSoundEventHolder("entity.player.drop_item");
+    public static final SoundEvent ENTITY_PLAYER_DROP_ITEM = ENTITY_PLAYER_DROP_ITEM_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> BLOCK_JUKEBOX_USE_HOLDER = registerSoundEventHolder("block.jukebox.use");
+    public static final SoundEvent BLOCK_JUKEBOX_USE = BLOCK_JUKEBOX_USE_HOLDER.value();
+
+    public static final Holder.Reference<SoundEvent> BLOCK_JUKEBOX_EJECT_HOLDER = registerSoundEventHolder("block.jukebox.eject");
+    public static final SoundEvent BLOCK_JUKEBOX_EJECT = BLOCK_JUKEBOX_EJECT_HOLDER.value();
 
     // Sound Groups:
 
@@ -159,6 +191,12 @@ public class ModSoundEvents {
         Identifier id = Identifier.fromNamespaceAndPath(Auditory.MOD_ID, name);
         SoundEvent se = SoundEvent.createVariableRangeEvent(id);
         return Registry.register(BuiltInRegistries.SOUND_EVENT, id, se);
+    }
+
+    private static Holder.Reference<SoundEvent> registerSoundEventHolder(String name) {
+        Identifier id = Identifier.fromNamespaceAndPath(Auditory.MOD_ID, name);
+        SoundEvent se = SoundEvent.createVariableRangeEvent(id);
+        return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, id, se);
     }
 
     public static void registerSounds() {

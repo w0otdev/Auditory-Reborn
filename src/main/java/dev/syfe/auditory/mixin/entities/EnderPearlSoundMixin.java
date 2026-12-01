@@ -1,6 +1,5 @@
 package dev.syfe.auditory.mixin.entities;
 
-import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -33,8 +32,8 @@ abstract class EnderPearlSoundMixin extends ThrowableItemProjectile {
         )
     )
     private void auditory_teleportSound(HitResult hitResult, CallbackInfo ci) {
-        if (Auditory.getConfig().item_sounds.ender_pearl_sounds &&
-            (!FabricLoader.getInstance().isModLoaded("endlessencore")) &&
+        if (!Auditory.ENDLESS_ENCORE_LOADED &&
+            Auditory.getConfig().item_sounds.ender_pearl_sounds &&
             this.getOwner() instanceof ServerPlayer player) {
                 player.level().playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.CHORUS_FRUIT_TELEPORT, SoundSource.PLAYERS, 0.8f, 1.0f);
         }

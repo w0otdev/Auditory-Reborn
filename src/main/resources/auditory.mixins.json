@@ -17,6 +17,7 @@
     "entities.MinecartPlaceSoundMixin",
     "items.BowPullbackSound",
     "items.FoodEatingSoundsMixin",
+    "items.ItemSoundCacheMixin",
     "items.LeadAttachSoundMixin",
     "items.ShieldEquipSoundMixin",
     "items.ShieldSoundsMixin",

@@ -31,10 +31,11 @@ public abstract class SculkShriekerSoundMixin extends BaseEntityBlock implements
 
     @Override
     public void animateTick(@NotNull BlockState blockState, @NotNull Level level, @NotNull BlockPos blockPos, RandomSource randomSource) {
-        if (Auditory.getConfig().block_sounds.sculk_shrieker_ambient_sounds) {
-            if (blockState.getValue(CAN_SUMMON) && !blockState.getValue(SHRIEKING) && (randomSource.nextInt(10) == 0)) {
-                level.playLocalSound((double) blockPos.getX() + 0.5D, (double) blockPos.getY() + 0.5D, (double) blockPos.getZ() + 0.5D, ModSoundEvents.BLOCK_SCULK_SHRIEKER_AMBIENT, SoundSource.BLOCKS, 0.5F, randomSource.nextFloat() * 0.4F + 0.8F, false);
-            }
+        if (Auditory.getConfig().block_sounds.sculk_shrieker_ambient_sounds
+            && randomSource.nextInt(10) == 0
+            && blockState.getValue(CAN_SUMMON)
+            && !blockState.getValue(SHRIEKING)) {
+            level.playLocalSound((double) blockPos.getX() + 0.5D, (double) blockPos.getY() + 0.5D, (double) blockPos.getZ() + 0.5D, ModSoundEvents.BLOCK_SCULK_SHRIEKER_AMBIENT, SoundSource.BLOCKS, 0.5F, randomSource.nextFloat() * 0.4F + 0.8F, false);
         }
     }
 }

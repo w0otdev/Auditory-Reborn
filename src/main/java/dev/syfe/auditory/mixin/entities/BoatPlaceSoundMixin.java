@@ -1,8 +1,10 @@
 package dev.syfe.auditory.mixin.entities;
 
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
@@ -32,16 +34,17 @@ public abstract class BoatPlaceSoundMixin extends Item {
         )
     )
     private AbstractBoat auditory_placeSound(AbstractBoat boat, Level level, Player player, InteractionHand interactionHand) {
-        if (Auditory.getConfig().item_sounds.boat_sounds) {
-            if (boat.getType() == EntityTypes.BAMBOO_RAFT || boat.getType() == EntityTypes.BAMBOO_CHEST_RAFT) {
-                level.playSound(null, boat, SoundEvents.BAMBOO_WOOD_PLACE, SoundSource.BLOCKS, 1.0f, 0.8f + level.getRandom().nextFloat() * 0.4F);
+        if (!level.isClientSide() && Auditory.getConfig().item_sounds.boat_sounds) {
+            EntityType<?> type = boat.getType();
+            SoundEvent sound;
+            if (type == EntityTypes.BAMBOO_RAFT || type == EntityTypes.BAMBOO_CHEST_RAFT) {
+                sound = SoundEvents.BAMBOO_WOOD_PLACE;
+            } else if (type == EntityTypes.CHERRY_BOAT || type == EntityTypes.CHERRY_CHEST_BOAT) {
+                sound = SoundEvents.CHERRY_WOOD_PLACE;
+            } else {
+                sound = SoundEvents.WOOD_PLACE;
             }
-            else if (boat.getType() == EntityTypes.CHERRY_BOAT || boat.getType() == EntityTypes.CHERRY_CHEST_BOAT) {
-                level.playSound(null, boat, SoundEvents.CHERRY_WOOD_PLACE, SoundSource.BLOCKS, 1.0f, 0.8f + level.getRandom().nextFloat() * 0.4F);
-            }
-            else {
-                level.playSound(null, boat, SoundEvents.WOOD_PLACE, SoundSource.BLOCKS, 1.0f, 0.8f + level.getRandom().nextFloat() * 0.4F);
-            }
+            level.playSound(null, boat, sound, SoundSource.BLOCKS, 1.0f, 0.8f + level.getRandom().nextFloat() * 0.4F);
         }
         return boat;
     }

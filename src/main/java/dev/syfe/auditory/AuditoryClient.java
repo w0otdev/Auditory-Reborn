@@ -18,6 +18,8 @@ public class AuditoryClient implements ClientModInitializer {
         "auditory.sound_reload_key", InputConstants.UNKNOWN.getValue(), CATEGORY
     );
 
+    private static final Component RELOAD_MESSAGE = Component.translatable("auditory.sound_reload_message");
+
     // Reloads the sound engine when the registered keybinding is pressed
 
     @Override
@@ -27,7 +29,7 @@ public class AuditoryClient implements ClientModInitializer {
             while (reloadKey.consumeClick()) {
                 if (client.player != null) {
                     client.getSoundManager().reload();
-                    client.gui.hud.getChat().addClientSystemMessage(Component.translatable("auditory.sound_reload_message"));
+                    client.gui.hud.getChat().addClientSystemMessage(RELOAD_MESSAGE);
                 }
             }
         });

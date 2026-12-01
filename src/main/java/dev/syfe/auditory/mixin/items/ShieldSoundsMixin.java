@@ -28,8 +28,8 @@ public abstract class ShieldSoundsMixin {
         )
     )
     private void auditory_blockSound(Level level, Player player, InteractionHand interactionHand, CallbackInfoReturnable<InteractionResult> cir) {
-        if (player.getItemInHand(interactionHand).getItem() instanceof ShieldItem && Auditory.getConfig().weapon_sounds.shield_blocking_sounds) {
-            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSoundEvents.ITEM_SHIELD_RAISE, SoundSource.PLAYERS, 0.1F, 0.8f + player.level().getRandom().nextFloat() * 0.4F);
+        if (!level.isClientSide() && Auditory.getConfig().weapon_sounds.shield_blocking_sounds && (Object) this instanceof ShieldItem) {
+            level.playSound(null, player.getX(), player.getY(), player.getZ(), ModSoundEvents.ITEM_SHIELD_RAISE_HOLDER, SoundSource.PLAYERS, 0.1F, 0.8f + level.getRandom().nextFloat() * 0.4F);
         }
     }
 }

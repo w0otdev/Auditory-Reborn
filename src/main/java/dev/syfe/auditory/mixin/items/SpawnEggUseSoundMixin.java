@@ -23,8 +23,8 @@ public class SpawnEggUseSoundMixin {
 
     @Inject(at = @At("RETURN"), method = "spawn(Lnet/minecraft/server/level/ServerLevel;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/entity/LivingEntity;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/entity/EntitySpawnReason;ZZ)Lnet/minecraft/world/entity/Entity;")
     private void auditory_spawnEggSound(ServerLevel serverLevel, ItemStack itemStack, LivingEntity owner, BlockPos blockPos, EntitySpawnReason spawnReason, boolean bl, boolean bl2, CallbackInfoReturnable<Entity> cir) {
-        if (itemStack != null && itemStack.getItem() instanceof SpawnEggItem && Auditory.getConfig().item_sounds.spawn_egg_sounds) {
-            serverLevel.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), ModSoundEvents.ITEM_SPAWN_EGG_USE, SoundSource.NEUTRAL, 1.0F, 1.0F);
+        if (itemStack != null && Auditory.getConfig().item_sounds.spawn_egg_sounds && itemStack.getItem() instanceof SpawnEggItem) {
+            serverLevel.playSound(null, blockPos.getX(), blockPos.getY(), blockPos.getZ(), ModSoundEvents.ITEM_SPAWN_EGG_USE_HOLDER, SoundSource.NEUTRAL, 1.0F, 1.0F);
         }
     }
 }

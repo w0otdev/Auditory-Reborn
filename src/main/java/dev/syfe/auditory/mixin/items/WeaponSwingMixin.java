@@ -1,19 +1,16 @@
 package dev.syfe.auditory.mixin.items;
 
+import dev.syfe.auditory.sound.ItemSoundAccess;
+import dev.syfe.auditory.sound.SoundCacheManager;
+import dev.syfe.auditory.sound.SwingSoundProfile;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.MaceItem;
-import net.minecraft.world.item.ShearsItem;
-import net.minecraft.world.item.TridentItem;
 import net.minecraft.world.item.component.SwingAnimation;
 import net.minecraft.world.level.Level;
-import dev.syfe.auditory.Auditory;
-import dev.syfe.auditory.sound.ModSoundEvents;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
@@ -37,66 +34,14 @@ public abstract class WeaponSwingMixin extends Entity {
         method = "swing(Lnet/minecraft/world/InteractionHand;Lnet/minecraft/world/item/component/SwingAnimation;Z)Z"
     )
     private void auditory_swingSounds(InteractionHand interactionHand, SwingAnimation swingAnimation, boolean sendToSelf, CallbackInfoReturnable<Boolean> cir) {
-
         ItemStack itemStack = this.getItemInHand(interactionHand);
-        // Sword Sounds
-
-        if (itemStack.is(ItemTags.SWORDS) && Auditory.getConfig().weapon_sounds.sword_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_SWORD_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
-        }
-
-        // Axe Sounds
-
-        else if (itemStack.is(ItemTags.AXES) && Auditory.getConfig().weapon_sounds.axe_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_AXE_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
-        }
-
-        // Trident Sounds
-
-        else if (itemStack.getItem() instanceof TridentItem && Auditory.getConfig().weapon_sounds.trident_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_TRIDENT_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
-        }
-
-        // Mace Sounds
-
-        else if (itemStack.getItem() instanceof MaceItem && Auditory.getConfig().weapon_sounds.mace_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_AXE_SWING, SoundSource.PLAYERS, 0.15F, 0.6f + this.level().getRandom().nextFloat() * 0.3F);
-        }
-
-        // Spear Sounds
-
-        else if (itemStack.is(ItemTags.SPEARS) && Auditory.getConfig().weapon_sounds.spear_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_TRIDENT_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
-        }
-
-        // Pickaxe Sounds
-
-        else if (itemStack.is(ItemTags.PICKAXES) && Auditory.getConfig().weapon_sounds.pickaxe_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_PICKAXE_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
-        }
-
-        // Shovel Sounds
-
-        else if (itemStack.is(ItemTags.SHOVELS) && Auditory.getConfig().weapon_sounds.shovel_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_SHOVEL_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
-        }
-
-        // Hoe Sounds
-
-        else if (itemStack.is(ItemTags.HOES) && Auditory.getConfig().weapon_sounds.hoe_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_HOE_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
-        }
-
-        // Shear Sounds
-
-        else if (itemStack.getItem() instanceof ShearsItem && Auditory.getConfig().weapon_sounds.shear_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ITEM_SHEARS_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
-        }
-
-        // Empty Hand Sounds
-
-        else if (itemStack.isEmpty() && Auditory.getConfig().weapon_sounds.fist_swinging_sounds) {
-            level().playSound(null, this.getX(), this.getY(), this.getZ(), ModSoundEvents.ENTITY_PLAYER_EMPTY_HAND_SWING, SoundSource.PLAYERS, 0.1F, 0.8f + this.level().getRandom().nextFloat() * 0.4F);
+        SwingSoundProfile profile = itemStack.isEmpty()
+            ? SoundCacheManager.getFistSwingProfile()
+            : ((ItemSoundAccess) itemStack.getItem()).auditory$getSwingSound();
+        if (profile != null) {
+            Level level = this.level();
+            level.playSound(null, this.getX(), this.getY(), this.getZ(), profile.sound(), SoundSource.PLAYERS,
+                profile.volume(), profile.pitchBase() + level.getRandom().nextFloat() * profile.pitchRange());
         }
     }
 }
